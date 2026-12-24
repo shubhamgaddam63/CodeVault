@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  workspaces   Workspace[]
+  submissions  Submission[]
+}
+
+model Workspace {
+  id          String          @id @default(cuid())
+  userId      String
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name        String
+  description String          @default("")
+  language    String          @default("python")
+  tags        String          @default("[]")
+  notes       String          @default("")
+  isTemplate  Boolean         @default(false)
+  isPublic    Boolean         @default(false)
+  shareToken  String?         @unique
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  files       WorkspaceFile[]
+}
+
+model WorkspaceFile {
+  id          String    @id @default(cuid())
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  path        String
+  content     String    @default("")
+  isFolder    Boolean   @default(false)
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([workspaceId, path])
+}
+
+model Lesson {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  title        String
+  language     String
+  difficulty   String       @default("Beginner")
+  description  String
+  starterFiles String
+  testCases    String
+  order        Int          @default(0)
+  submissions  Submission[]
+}
+
+model Submission {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  passed    Boolean
+  runtimeMs Int      @default(0)
+  createdAt DateTime @default(now())
+}

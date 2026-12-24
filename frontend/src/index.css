@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+/* Minimal Black & White Theme Overrides */
+.theme-dark {
+  color-scheme: dark;
+}
+
+.theme-light {
+  color-scheme: light;
+}
+
+.theme-light .bg-slate-950 { background-color: #ffffff !important; }
+.theme-light .bg-slate-900 { background-color: #fafafa !important; }
+.theme-light .bg-slate-900\/80 { background-color: rgba(250, 250, 250, 0.9) !important; }
+.theme-light .bg-slate-900\/60 { background-color: rgba(245, 245, 245, 0.8) !important; }
+.theme-light .bg-slate-900\/40 { background-color: rgba(245, 245, 245, 0.6) !important; }
+.theme-light .bg-slate-950\/50 { background-color: rgba(255, 255, 255, 0.8) !important; }
+.theme-light .bg-slate-800 { background-color: #f4f4f5 !important; }
+.theme-light .hover\:bg-slate-800:hover { background-color: #e4e4e7 !important; }
+.theme-light .hover\:bg-slate-800\/60:hover { background-color: #f4f4f5 !important; }
+.theme-light .hover\:bg-slate-700:hover { background-color: #e4e4e7 !important; }
+
+.theme-light .border-slate-800 { border-color: #e4e4e7 !important; }
+.theme-light .border-slate-700 { border-color: #d4d4d8 !important; }
+
+.theme-light .text-white,
+.theme-light .text-slate-100,
+.theme-light .text-slate-200 { color: #09090b !important; }
+.theme-light .text-slate-300 { color: #27272a !important; }
+.theme-light .text-slate-400 { color: #52525b !important; }
+.theme-light .text-slate-500 { color: #71717a !important; }
+
+/* Minimal B&W accent overrides for primary buttons */
+.theme-light .bg-indigo-600 { background-color: #09090b !important; color: #ffffff !important; }
+.theme-light .hover\:bg-indigo-500:hover { background-color: #27272a !important; }
+.theme-light .bg-indigo-600\/20 { background-color: #f4f4f5 !important; }
+.theme-light .text-indigo-300,
+.theme-light .text-indigo-400,
+.theme-light .text-indigo-200 { color: #09090b !important; }
+.theme-light .border-indigo-500\/30,
+.theme-light .border-indigo-500\/40,
+.theme-light .border-indigo-500 { border-color: #09090b !important; }
+
+/* Keep dark mode minimal B&W as well */
+.theme-dark .bg-slate-950 { background-color: #09090b !important; }
+.theme-dark .bg-slate-900 { background-color: #111113 !important; }
+.theme-dark .bg-slate-800 { background-color: #1c1c1f !important; }
+.theme-dark .border-slate-800 { border-color: #27272a !important; }
+.theme-dark .bg-indigo-600 { background-color: #ffffff !important; color: #09090b !important; }
+.theme-dark .hover\:bg-indigo-500:hover { background-color: #e4e4e7 !important; }
+.theme-dark .bg-indigo-600\/20 { background-color: rgba(255, 255, 255, 0.1) !important; }
+.theme-dark .text-indigo-300,
+.theme-dark .text-indigo-400,
+.theme-dark .text-indigo-200 { color: #ffffff !important; }
+.theme-dark .border-indigo-500\/30,
+.theme-dark .border-indigo-500\/40,
+.theme-dark .border-indigo-500 { border-color: #ffffff !important; }
