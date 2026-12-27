@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://codevault-p2gg.onrender.com/api/$1"
+    }
+  ]
+}
